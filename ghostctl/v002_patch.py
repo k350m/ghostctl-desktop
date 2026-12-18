@@ -137,6 +137,13 @@ def apply_patch(cls, ns):
         orig_build(self)
         st = ttk.Style(self)
         st.theme_use("clam")
+        st.layout("G.Treeview.Item", [
+            ("Treeitem.padding", {"sticky": "nswe", "children": [
+                ("Treeitem.focus", {"sticky": "nswe", "children": [
+                    ("Treeitem.text", {"sticky": "nswe"}),
+                ]}),
+            ]}),
+        ])
         st.configure("G.Treeview", background=ns["PANEL"], fieldbackground=ns["PANEL"], foreground=ns["FG"], borderwidth=0, rowheight=22, font=("Monospace", 9))
         st.map("G.Treeview", background=[("selected", ns["BTN_HOVER"])], foreground=[("selected", "#e6ffec")])
         sidebar = next((s for c in self.winfo_children() if isinstance(c, tk.Frame) for s in c.winfo_children() if isinstance(s, tk.Frame) and int(s.cget("width") or 0) >= 180), None)
@@ -153,7 +160,7 @@ def apply_patch(cls, ns):
         tmap = {}
         for i, (cat, items) in enumerate(TREE_GROUPS):
             is_open = i < 3
-            cid = tree.insert("", tk.END, text=cat, open=is_open)
+            cid = tree.insert("", tk.END, text=f"{'▾' if is_open else '▸'} {cat}", open=is_open)
             tmap[cid] = ("cat", cat)
             for lbl, cmd in items:
                 tmap[tree.insert(cid, tk.END, text=f"  {lbl}")] = ("cmd", cmd)
@@ -165,8 +172,8 @@ def apply_patch(cls, ns):
                 return
             kind, val = info
             if kind == "cat":
-                if tree.identify_element(ev.x, ev.y) != "indicator":
-                    tree.item(iid, open=not bool(tree.item(iid, "open")))
+                op = not bool(tree.item(iid, "open"))
+                tree.item(iid, open=op, text=f"{'▾' if op else '▸'} {val}")
             elif val == "PCAP_BLE":
                 start_pcap(self, "ble")
             elif val == "PCAP_WIFI":

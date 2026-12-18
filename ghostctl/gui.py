@@ -15,7 +15,7 @@ from tkinter import Menu
 
 import serial
 
-APP_VERSION = "0.0.3"
+APP_VERSION = "0.0.4"
 REPO = "k350m/ghostctl-desktop"
 RAW_HOST = "raw." + "githubusercontent.com"
 RAW_BASE = f"https://{RAW_HOST}/{REPO}/main"
@@ -602,10 +602,17 @@ class GhostCtlGUI(tk.Tk):
                         self.rx_queue.put((f"{self.tr('upd_latest')} ({APP_VERSION})", "info"))
                     return
                 self.rx_queue.put((f"{self.tr('upd_found')} {remote}", "warn"))
+                target = Path(__file__).resolve()
+                with urllib.request.urlopen(f"{RAW_BASE}/ghostctl/v002_patch.py", timeout=10) as resp:
+                    patch_code = resp.read().decode("utf-8")
+                compile(patch_code, "v002_patch.py", "exec")
+                patch_target = target.with_name("v002_patch.py")
+                patch_tmp = patch_target.with_suffix(".py.tmp")
+                patch_tmp.write_text(patch_code, encoding="utf-8")
+                patch_tmp.replace(patch_target)
                 with urllib.request.urlopen(f"{RAW_BASE}/ghostctl/gui.py", timeout=10) as resp:
                     new_code = resp.read().decode("utf-8")
                 compile(new_code, "gui.py", "exec")
-                target = Path(__file__).resolve()
                 tmp = target.with_suffix(".py.tmp")
                 tmp.write_text(new_code, encoding="utf-8")
                 tmp.replace(target)
