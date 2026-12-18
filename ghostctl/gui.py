@@ -15,7 +15,7 @@ from tkinter import Menu
 
 import serial
 
-APP_VERSION = "0.0.1"
+APP_VERSION = "0.0.2"
 REPO = "k350m/ghostctl-desktop"
 RAW_HOST = "raw." + "githubusercontent.com"
 RAW_BASE = f"https://{RAW_HOST}/{REPO}/main"
@@ -761,6 +761,10 @@ class GhostCtlGUI(tk.Tk):
                 self.ser.close()
         self.destroy()
 
+
+
+import v002_patch
+v002_patch.apply_patch(GhostCtlGUI, globals())
 
 if __name__ == "__main__":
     GhostCtlGUI(port=sys.argv[1] if len(sys.argv) > 1 else None).mainloop()
