@@ -15,7 +15,7 @@ from tkinter import Menu
 
 import serial
 
-APP_VERSION = "0.0.4"
+APP_VERSION = "0.0.5"
 REPO = "k350m/ghostctl-desktop"
 RAW_HOST = "raw." + "githubusercontent.com"
 RAW_BASE = f"https://{RAW_HOST}/{REPO}/main"

@@ -137,7 +137,7 @@ def apply_patch(cls, ns):
         orig_build(self)
         st = ttk.Style(self)
         st.theme_use("clam")
-        st.layout("G.Treeview.Item", [
+        st.layout("Treeview.Item", [
             ("Treeitem.padding", {"sticky": "nswe", "children": [
                 ("Treeitem.focus", {"sticky": "nswe", "children": [
                     ("Treeitem.text", {"sticky": "nswe"}),
@@ -169,7 +169,7 @@ def apply_patch(cls, ns):
             iid = tree.identify_row(ev.y)
             info = tmap.get(iid)
             if not info:
-                return
+                return "break"
             kind, val = info
             if kind == "cat":
                 op = not bool(tree.item(iid, "open"))
@@ -187,8 +187,9 @@ def apply_patch(cls, ns):
                 self.entry.focus_set()
             else:
                 self.send_cmd(val)
+            return "break"
 
-        tree.bind("<ButtonRelease-1>", on_click)
+        tree.bind("<Button-1>", on_click)
 
     setattr(cls, "__init__", new_init)
     cls.reader_loop = new_reader
