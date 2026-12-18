@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
-  <rect width="1200" height="320" rx="24" fill="#060a07"/>
-  <rect x="14" y="14" width="1172" height="292" rx="18" fill="none" stroke="#1d5c2e" stroke-width="2"/>
-  <text x="80" y="145" font-family="monospace" font-size="60" font-weight="bold" fill="#00ff66">ghostctl-desktop</text>
-  <text x="82" y="192" font-family="monospace" font-size="22" fill="#8dffad">ESP32-S3 // USB Serial GUI Console for Linux</text>
-  <text x="82" y="242" font-family="monospace" font-size="16" font-weight="bold" fill="#38f2ff">v1.1.0  |  115200 BAUD  |  24 PRESETS  |  RU / EN  |  SELF-UPDATE</text>
-</svg>
