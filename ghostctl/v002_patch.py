@@ -153,7 +153,7 @@ def apply_patch(cls, ns):
         tmap = {}
         for i, (cat, items) in enumerate(TREE_GROUPS):
             is_open = i < 3
-            cid = tree.insert("", tk.END, text=f"{'▾' if is_open else '▸'} {cat}", open=is_open)
+            cid = tree.insert("", tk.END, text=cat, open=is_open)
             tmap[cid] = ("cat", cat)
             for lbl, cmd in items:
                 tmap[tree.insert(cid, tk.END, text=f"  {lbl}")] = ("cmd", cmd)
@@ -165,8 +165,8 @@ def apply_patch(cls, ns):
                 return
             kind, val = info
             if kind == "cat":
-                op = not bool(tree.item(iid, "open"))
-                tree.item(iid, open=op, text=f"{'▾' if op else '▸'} {val}")
+                if tree.identify_element(ev.x, ev.y) != "indicator":
+                    tree.item(iid, open=not bool(tree.item(iid, "open")))
             elif val == "PCAP_BLE":
                 start_pcap(self, "ble")
             elif val == "PCAP_WIFI":
