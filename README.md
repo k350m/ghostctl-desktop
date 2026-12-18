@@ -28,7 +28,7 @@
 - **Automatic port detection** — finds USB CDC and UART adapters automatically, or takes a device path directly on launch.
 - **Threaded serial stream** — strips escape sequences, prepends timestamps, and counts outgoing commands and incoming bytes without freezing the UI.
 - **Clean copy & log export** — normal mouse selection, right-click copy menu, full-buffer clipboard copy, and timestamped log files on disk.
-- **Guided presets tab** — 16 numbered cards covering initial checks, channel region selection, Wi-Fi scans, signal tracking, probe monitoring, and safe stops.
+- **Guided presets tab** — 24 numbered cards covering initial checks, channel region selection, Wi-Fi scans, signal tracking, probe monitoring, and safe stops.
 - **Bilingual layout & repo updates** — Russian/English UI toggle plus syntax-checked updates pulled from `k350m/ghostctl-desktop`.
 
 ## Quick Start

@@ -29,10 +29,10 @@
     <rect x="0" y="0" width="118" height="32" rx="8" fill="#0c1f12" stroke="#1f6b33"/>
     <text x="59" y="21" text-anchor="middle" fill="#00ff66">115200 BAUD</text>
     <rect x="132" y="0" width="106" height="32" rx="8" fill="#0c1f12" stroke="#1f6b33"/>
-    <text x="185" y="21" text-anchor="middle" fill="#7dff9b">16 PRESETS</text>
+    <text x="185" y="21" text-anchor="middle" fill="#7dff9b">24 PRESETS</text>
     <rect x="252" y="0" width="88" height="32" rx="8" fill="#0c1f12" stroke="#1f6b33"/>
     <text x="296" y="21" text-anchor="middle" fill="#38f2ff">RU / EN</text>
     <rect x="354" y="0" width="128" height="32" rx="8" fill="#0c1f12" stroke="#1f6b33"/>
-    <text x="418" y="21" text-anchor="middle" fill="#8dffad">LINUX DESKTOP</text>
+    <text x="418" y="21" text-anchor="middle" fill="#8dffad">SELF-UPDATE</text>
   </g>
 </svg>
